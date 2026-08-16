@@ -1,0 +1,82 @@
+{
+  "products": [
+    {
+      "name": "Grapes",
+      "price": 4.99,
+      "image": "img/fruite-item-5.jpg",
+      "category": "Fruits",
+      "stock": 50
+    },
+    {
+      "name": "Raspberries",
+      "price": 4.99,
+      "image": "img/fruite-item-2.jpg",
+      "category": "Fruits",
+      "stock": 35
+    },
+    {
+      "name": "Apricots",
+      "price": 4.99,
+      "image": "img/fruite-item-4.jpg",
+      "category": "Fruits",
+      "stock": 28
+    },
+    {
+      "name": "Banana",
+      "price": 4.99,
+      "image": "img/fruite-item-3.jpg",
+      "category": "Fruits",
+      "stock": 60
+    },
+    {
+      "name": "Oranges",
+      "price": 4.99,
+      "image": "img/fruite-item-1.jpg",
+      "category": "Fruits",
+      "stock": 42
+    },
+    {
+      "name": "Apple",
+      "price": 5.99,
+      "image": "img/best-product-1.jpg",
+      "category": "Fruits",
+      "stock": 33
+    },
+    {
+      "name": "Broccoli",
+      "price": 3.35,
+      "image": "img/single-item.jpg",
+      "category": "Vegetables",
+      "stock": 25
+    },
+    {
+      "name": "Tomato",
+      "price": 4.99,
+      "image": "img/vegetable-item-1.jpg",
+      "category": "Vegetables",
+      "stock": 55
+    },
+    {
+      "name": "Parsley",
+      "price": 4.99,
+      "image": "img/vegetable-item-6.jpg",
+      "category": "Vegetables",
+      "stock": 30
+    },
+    {
+      "name": "Bell Pepper",
+      "price": 7.99,
+      "image": "img/vegetable-item-4.jpg",
+      "category": "Vegetables",
+      "stock": 20
+    },
+    {
+      "name": "Potatoes",
+      "price": 3.99,
+      "image": "img/vegetable-item-5.jpg",
+      "category": "Vegetables",
+      "stock": 70
+    }
+  ],
+  "orders": []
+}

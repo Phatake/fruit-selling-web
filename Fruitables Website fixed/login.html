@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff9900'/%3E%3C/svg%3E" />
+    <title>Sign In - Fruitables</title>
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="css/amazon.css">
+</head>
+<body class="amazon-skin amz-login-page amz-no-chrome">
+    <div class="amz-login-wrap">
+        <a class="amz-login-logo" href="index.html">fruitables<span class="amz-logo-dot">.</span></a>
+
+        <!-- Sign In -->
+        <div class="amz-login-box" id="login-box">
+            <h1>Sign in</h1>
+            <form id="login-form" novalidate>
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" autocomplete="email">
+                <label for="login-pass">Password</label>
+                <input type="password" id="login-pass" autocomplete="current-password">
+                <button class="amz-btn amz-btn-yellow amz-btn-block" type="submit">Continue</button>
+                <div class="amz-form-error" id="login-error"></div>
+            </form>
+            <p class="amz-login-legal">By continuing, you agree to Fruitables' Conditions of Use and Privacy Notice.</p>
+        </div>
+
+        <div class="amz-login-divider"><span>New to Fruitables?</span></div>
+
+        <a class="amz-btn amz-btn-light amz-btn-block" href="#" id="to-signup">Create your Fruitables account</a>
+    </div>
+
+    <!-- Sign Up -->
+    <div class="amz-login-wrap" id="signup-wrap" style="display:none">
+        <a class="amz-login-logo" href="index.html">fruitables<span class="amz-logo-dot">.</span></a>
+        <div class="amz-login-box">
+            <h1>Create account</h1>
+            <form id="signup-form" novalidate>
+                <label for="su-name">Your name</label>
+                <input type="text" id="su-name" placeholder="First and last name" autocomplete="name">
+                <label for="su-email">Email</label>
+                <input type="email" id="su-email" autocomplete="email">
+                <label for="su-pass">Password</label>
+                <input type="password" id="su-pass" placeholder="At least 6 characters" autocomplete="new-password">
+                <button class="amz-btn amz-btn-yellow amz-btn-block" type="submit">Create your Fruitables account</button>
+                <div class="amz-form-error" id="signup-error"></div>
+                <div class="amz-form-msg" id="signup-msg"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/store.js"></script>
+    <script src="js/amazon.js"></script>
+    <script>
+        "use strict";
+        (function () {
+            if (window.Amazon.getUser()) {
+                window.location.href = "index.html";
+                return;
+            }
+            var signupWrap = document.getElementById("signup-wrap");
+            document.getElementById("to-signup").addEventListener("click", function (e) {
+                e.preventDefault();
+                document.getElementById("login-box").style.display = "none";
+                document.querySelector(".amz-login-divider").style.display = "none";
+                document.getElementById("to-signup").style.display = "none";
+                signupWrap.style.display = "block";
+            });
+
+            function showError(id, msg) {
+                var el = document.getElementById(id);
+                el.textContent = msg;
+                el.className = "amz-form-error show";
+            }
+
+            document.getElementById("login-form").addEventListener("submit", function (e) {
+                e.preventDefault();
+                var r = window.Amazon.signIn(
+                    document.getElementById("login-email").value,
+                    document.getElementById("login-pass").value
+                );
+                if (r.ok) window.location.href = "index.html";
+                else showError("login-error", r.error);
+            });
+
+            document.getElementById("signup-form").addEventListener("submit", function (e) {
+                e.preventDefault();
+                var r = window.Amazon.signUp(
+                    document.getElementById("su-name").value,
+                    document.getElementById("su-email").value,
+                    document.getElementById("su-pass").value
+                );
+                if (r.ok) window.location.href = "index.html";
+                else showError("signup-error", r.error);
+            });
+        })();
+    </script>
+</body>
+</html>

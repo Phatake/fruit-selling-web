@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff9900'/%3E%3C/svg%3E" />
+    <title>Store Admin Login - Fruitables</title>
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="css/amazon.css">
+</head>
+<body class="amazon-skin amz-login-page amz-no-chrome">
+    <div class="amz-login-wrap">
+        <a class="amz-login-logo" href="index.html">fruitables<span class="amz-logo-dot">.</span></a>
+
+        <div class="amz-login-box">
+            <h1>Store Admin</h1>
+            <p class="text-muted" style="font-size:13px">This area is restricted. Enter the admin password to view orders, stock and payments.</p>
+            <form id="admin-login-form" novalidate>
+                <label for="admin-pass">Password</label>
+                <input type="password" id="admin-pass" autocomplete="current-password" autofocus>
+                <button class="amz-btn amz-btn-yellow amz-btn-block" type="submit">Sign in to Admin</button>
+                <div class="amz-form-error" id="admin-error"></div>
+            </form>
+            <p class="amz-login-legal">Demo password: <strong>admin123</strong></p>
+        </div>
+
+        <p class="amz-login-legal"><a href="index.html" style="color:var(--amz-link)"><i class="fa-solid fa-arrow-left"></i> Back to store</a></p>
+    </div>
+
+    <script src="js/store.js"></script>
+    <script src="js/amazon.js"></script>
+    <script>
+        "use strict";
+        (function () {
+            if (window.Amazon.isAdmin()) {
+                window.location.href = "admin.html";
+                return;
+            }
+            var passEl = document.getElementById("admin-pass");
+            var errEl = document.getElementById("admin-error");
+            var btn = document.querySelector("#admin-login-form button");
+            document.getElementById("admin-login-form").addEventListener("submit", function (e) {
+                e.preventDefault();
+                errEl.className = "amz-form-error";
+                var pass = passEl.value;
+                if (!pass) {
+                    errEl.textContent = "Please enter the admin password.";
+                    errEl.className = "amz-form-error show";
+                    return;
+                }
+                btn.disabled = true;
+                btn.textContent = "Checking...";
+                window.Amazon.adminLogin(pass).then(function (r) {
+                    if (r.ok) {
+                        window.Amazon.adminLoginSuccess();
+                        window.location.href = "admin.html";
+                    } else {
+                        btn.disabled = false;
+                        btn.textContent = "Sign in to Admin";
+                        errEl.textContent = r.error;
+                        errEl.className = "amz-form-error show";
+                        passEl.value = "";
+                        passEl.focus();
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
